@@ -10,6 +10,8 @@ def main():
 
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
+    dt = 0
 
     while True:
         log_state()
@@ -17,7 +19,9 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        pygame.display.flip()
+        pygame.display.flip()  # Refreshes the display
+        dt = clock.tick(60) / 1000  # Limit to 60 FPS and get delta time
+        print(f"Delta time: {dt:.4f} seconds")
 
 
 if __name__ == "__main__":
