@@ -21,7 +21,6 @@ def main():
         screen.fill("black")
         pygame.display.flip()  # Refreshes the display
         dt = clock.tick(60) / 1000  # Limit to 60 FPS and get delta time
-        print(f"Delta time: {dt:.4f} seconds")
 
 
 if __name__ == "__main__":
