@@ -24,6 +24,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()  # Refreshes the display
         dt = clock.tick(60) / 1000  # Limit to 60 FPS and get delta time
