@@ -1,13 +1,15 @@
 import pygame
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED
+from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED
 
 
 class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
+        self.rotation = 0
 
-    rotation = 0
+    def draw(self, screen):
+        pygame.draw.polygon(screen, "white", self.triangle(), width=LINE_WIDTH)
 
     # in the Player class
     def triangle(self):
